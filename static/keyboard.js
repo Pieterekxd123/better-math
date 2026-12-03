@@ -81,6 +81,36 @@
     ],
   };
 
+  // Telefon: osobne, krótsze układy — pełne rzędy po 6 klawiszy (abc: 7), żeby klawiatura nie zasłaniała ekranu.
+  // Klawisze wskazujemy etykietą z układów powyżej.
+  const PHONE = {
+    "123": { cols: 6, keys: [
+      "x", "y", "(", ")", "←", "→",
+      "7", "8", "9", "\\div", "\\frac{\\square}{\\square}", "\\sqrt{\\square}",
+      "4", "5", "6", "\\times", "\\square^2", "\\square^{\\square}",
+      "1", "2", "3", "-", "\\pi", "e",
+      "0", ".", "=", "+", "⌫", "⏎"] },
+    "ƒ(x)": { cols: 6, keys: [
+      "\\sin", "\\cos", "\\operatorname{tg}", "\\operatorname{ctg}", "\\ln", "\\log_a",
+      "\\arcsin", "\\arccos", "\\operatorname{arctg}", "\\log", "e^{\\square}", "n!",
+      "\\left|\\square\\right|", "\\sqrt[3]{\\square}", "\\sqrt[n]{\\square}", "\\square^{-1}", "\\square^{\\circ}", "\\binom{n}{k}",
+      "<", ">", "\\le", "\\ge", "\\ne", ",",
+      "f(x)=", "x_{\\square}", "\\infty", "i", "⌫", "⏎"] },
+    "∫ lim": { cols: 6, keys: [
+      "\\frac{d}{dx}", "\\frac{d^2}{dx^2}", "\\int", "\\int_a^b", "\\lim", "\\lim_{\\infty}",
+      "\\sum", "\\prod", "\\begin{cases}\\cdot\\\\\\cdot\\end{cases}", "\\begin{cases}\\cdot\\\\\\cdot\\\\\\cdot\\end{cases}",
+      "\\begin{pmatrix}\\cdot&\\cdot\\\\\\cdot&\\cdot\\end{pmatrix}", "\\begin{pmatrix}\\cdot&\\cdot&\\cdot\\\\\\cdot&\\cdot&\\cdot\\\\\\cdot&\\cdot&\\cdot\\end{pmatrix}",
+      "\\begin{vmatrix}\\cdot&\\cdot\\\\\\cdot&\\cdot\\end{vmatrix}", "A^{-1}", "A^{T}", "dx", "\\to", "\\infty",
+      "x", "n", "\\frac{\\square}{\\square}", "\\square^{\\square}", "(", ")",
+      "←", "→", "↓", "↑", "⌫", "⏎"] },
+    "abc": { cols: 7, keys: [
+      ..."abcdefghijklmnopqrstuvwxyz".split(""),
+      "\\alpha", "\\beta", "\\theta", "\\lambda", "\\varphi", "←", "→", "⌫", "⏎"] },
+  };
+  const BY_LABEL = {};
+  Object.values(TABS).forEach(list => list.forEach(k => { if (!(k.l in BY_LABEL)) BY_LABEL[k.l] = k; }));
+  const phoneQuery = window.matchMedia("(max-width: 640px)");
+
   function renderLabel(l) {
     if (/^[←→↑↓⌫⏎]$|^AC$/.test(l)) return l;
     try { return katex.renderToString(l, { throwOnError: false }); } catch { return l; }
@@ -93,9 +123,13 @@
       const show = (name) => {
         tabs.querySelectorAll(".kbd-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
         grid.innerHTML = "";
-        TABS[name].forEach(k => {
+        current = name;
+        const phone = phoneQuery.matches;
+        const keys = phone ? PHONE[name].keys.map(l => BY_LABEL[l]).filter(Boolean) : TABS[name];
+        grid.style.gridTemplateColumns = `repeat(${phone ? PHONE[name].cols : 8}, 1fr)`;
+        keys.forEach(k => {
           const b = document.createElement("button");
-          b.className = "key " + (k.cls || "");
+          b.className = "key " + (k.cls || "") + (/matrix|cases/.test(k.l) ? " tall" : "");
           b.innerHTML = renderLabel(k.l);
           b.addEventListener("mousedown", e => e.preventDefault());
           b.addEventListener("click", () => onKey(k));
@@ -112,7 +146,15 @@
         b.addEventListener("click", () => show(name));
         tabs.appendChild(b);
       });
+      let current = null;
       show(TABS[localStorage.getItem("bm-kbd-tab")] ? localStorage.getItem("bm-kbd-tab") : "123");
+      // obrót telefonu / zmiana szerokości okna: inny układ
+      phoneQuery.addEventListener("change", () => show(current));
+      // strona zostawia pod treścią tyle miejsca, ile naprawdę zajmuje klawiatura
+      const kbd = document.getElementById("kbd");
+      const sync = () => document.documentElement.style.setProperty("--kbd-h", kbd.offsetHeight + "px");
+      new ResizeObserver(sync).observe(kbd);
+      sync();
     },
   };
 })();

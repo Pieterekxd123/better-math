@@ -1,6 +1,6 @@
 /* Service worker: zapamiętuje stronę, silnik i biblioteki, żeby po pierwszym wczytaniu działało offline.
    Plik generuje build_web.py (wstawia wersję i listy plików). */
-const CACHE = "better-math-c02453a140";      // własne pliki — nowa wersja przy każdej przebudowie
+const CACHE = "better-math-58ee9b4d9f";      // własne pliki — nowa wersja przy każdej przebudowie
 const LIB = "better-math-lib-v2";             // biblioteki z CDN (stałe wersje) — nie kasowane przy aktualizacji
 const LOCAL = ["./", "index.html", "manifest.webmanifest", "engine-files.json", "webapp.py", "engine/__init__.py", "engine/algebra.py", "engine/analysis.py", "engine/arith.py", "engine/calculus.py", "engine/dispatch.py", "engine/equations.py", "engine/inverse.py", "engine/latex_parser.py", "engine/limits.py", "engine/matrices.py", "engine/plotting.py", "engine/proofs.py", "engine/sequences.py", "engine/series.py", "engine/systems.py", "engine/taylor.py", "engine/util.py", "static/api.js", "static/app.js", "static/config.js", "static/engine-worker.js", "static/icon-180.png", "static/icon-192.png", "static/icon-512.png", "static/index.html", "static/keyboard.js", "static/manifest.webmanifest", "static/plot.js", "static/style.css"];
 const LIBS = [

@@ -217,17 +217,24 @@ kbd { background: var(--key-2); border-radius: 6px; padding: 1px 6px; font-famil
 .key.accent { background: var(--accent); color: #fff; }
 .key.wide { grid-column: span 2; }
 .key .katex { font-size: 1em; }
+.key.tall { font-size: 12px; }
 .kbd-toggle { position: absolute; right: 14px; top: 8px; width: 40px; height: 36px; border: 0; border-radius: 12px; background: var(--card); color: var(--muted); box-shadow: var(--shadow); display: grid; place-items: center; }
 
 @media (max-width: 640px) {
-  .kbd-grid { grid-template-columns: repeat(6, 1fr); }
-  .key { height: 44px; font-size: 17px; }
+  .kbd { padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); border-top-left-radius: 20px; border-top-right-radius: 20px; }
+  .kbd.collapsed { transform: translateY(calc(100% - 44px - env(safe-area-inset-bottom))); }
+  .kbd-grid { gap: 5px; }
+  /* wysokość klawisza zależy od wysokości ekranu: klawiatura zajmuje ok. 1/3 ekranu */
+  .key { height: clamp(36px, 5.6vh, 50px); height: clamp(36px, 5.6svh, 50px); font-size: 17px; border-radius: 10px; padding: 0 2px; }
+  .key.fn { font-size: 14.5px; }
+  .key.tall { font-size: 9px; }
+  .kbd-toggle { top: 5px; right: 8px; height: 32px; }
   math-field { font-size: 24px; }
   .solve-btn { width: 54px; height: 54px; }
   .input-card { padding: 12px; top: 60px; }
   .input-row { gap: 8px; }
-  .kbd-tab { padding: 7px 10px; font-size: 14px; }
-  .kbd-tabs { padding-left: 0; justify-content: flex-start; }
+  .kbd-tab { padding: 6px 11px; font-size: 14px; }
+  .kbd-tabs { padding-left: 2px; justify-content: flex-start; margin-bottom: 6px; }
   main { padding: 8px 10px 40px; }
   .hint { display: none; }
   .mode-switch .mode { padding: 6px 9px; font-size: 12.5px; }
