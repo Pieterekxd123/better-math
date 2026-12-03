@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Better Math</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#EF3E5C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Better Math">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="static/icon-180.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23EF3E5C'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="static/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
+  <script src="static/config.js"></script>
+  <script defer src="static/api.js"></script>
+  <script defer src="static/plot.js"></script>
+  <script defer src="static/keyboard.js"></script>
+  <script defer src="static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">∑</div>
+      <span>Better&nbsp;Math</span>
+    </div>
+    <div class="top-actions">
+      <div class="mode-switch" role="tablist">
+        <button class="mode active" data-mode="math" title="Wpisywanie wzorów">ƒ(x) Wzór</button>
+        <button class="mode" data-mode="text" title="Zapytanie tekstowe">Aa Tekst</button>
+      </div>
+      <button class="icon-btn hidden" id="phoneBtn" title="Otwórz na telefonie">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M16 1H8a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zm1 19a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16zm-5-2.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/></svg>
+      </button>
+      <button class="icon-btn" id="historyBtn" title="Historia">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9.1.1L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H12z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="input-card" id="inputCard">
+      <div class="input-row">
+        <math-field id="mf" aria-label="Pole wzoru"></math-field>
+        <input id="textInput" class="hidden" type="text" placeholder="np. pochodna x^2 sin x, rozwiąż x^2=4, populacja Polski…" autocomplete="off">
+        <button class="clear-btn hidden" id="clearBtn" title="Wyczyść">✕</button>
+        <button class="solve-btn" id="solveBtn" title="Rozwiąż (Enter)">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M5 11h10.2l-4.6-4.6L12 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg>
+        </button>
+      </div>
+      <div class="hint" id="hint">
+        Pisz jak na kartce: <kbd>/</kbd> ułamek · <kbd>^</kbd> potęga · <kbd>sqrt</kbd> pierwiastek · <kbd>pi</kbd> π · <kbd>int</kbd> całka · <kbd>Enter</kbd> rozwiąż
+      </div>
+    </section>
+
+    <section id="welcome" class="welcome">
+      <h2>Wpisz zadanie albo wybierz przykład</h2>
+      <div class="examples" id="examples"></div>
+    </section>
+
+    <section id="results"></section>
+  </main>
+
+  <aside id="historyPanel" class="history hidden">
+    <div class="history-head">
+      <h3>Historia</h3>
+      <button class="icon-btn" id="historyClose">✕</button>
+    </div>
+    <div id="historyList"></div>
+    <button class="link-btn" id="historyClear">Wyczyść historię</button>
+  </aside>
+
+  <div id="phoneModal" class="modal hidden" role="dialog" aria-label="Otwórz na telefonie">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" id="phoneClose" title="Zamknij">✕</button>
+      <h3>Otwórz na telefonie</h3>
+      <div id="phoneBody"></div>
+    </div>
+  </div>
+
+  <div id="kbd" class="kbd">
+    <div class="kbd-tabs" id="kbdTabs"></div>
+    <div class="kbd-grid" id="kbdGrid"></div>
+    <button class="kbd-toggle" id="kbdToggle" title="Pokaż/ukryj klawiaturę">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+    </button>
+  </div>
+</body>
+</html>
