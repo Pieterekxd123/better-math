@@ -1,0 +1,254 @@
+:root {
+  --accent: #ef3e5c;
+  --accent-2: #ff6b81;
+  --accent-soft: #fde8ec;
+  --bg: #f4f5f9;
+  --card: #ffffff;
+  --text: #1c1d2b;
+  --muted: #727589;
+  --line: #e6e7ef;
+  --key: #ffffff;
+  --key-2: #eceef5;
+  --key-text: #1c1d2b;
+  --shadow: 0 6px 24px rgba(28, 29, 43, .07), 0 1px 3px rgba(28, 29, 43, .05);
+  --radius: 22px;
+  --kbd-h: 300px;
+  --font: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12131a; --card: #1c1d27; --text: #eef0f7; --muted: #9a9db2; --line: #2b2d3a;
+    --key: #262836; --key-2: #1f2130; --key-text: #eef0f7; --accent-soft: #3a1f27;
+    --shadow: 0 6px 24px rgba(0,0,0,.35);
+  }
+  math-field { --caret-color: var(--accent); color: var(--text); }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+body { padding-bottom: calc(var(--kbd-h) + 30px); transition: padding .25s; }
+body.kbd-hidden { padding-bottom: 90px; }
+.hidden { display: none !important; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ------------------------------------------------ górny pasek */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 22px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; letter-spacing: -.3px; }
+.logo {
+  width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 22px;
+  box-shadow: 0 4px 12px rgba(239, 62, 92, .35);
+}
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.mode-switch { display: flex; background: var(--card); border-radius: 999px; padding: 4px; box-shadow: var(--shadow); }
+.mode { border: 0; background: none; padding: 7px 14px; border-radius: 999px; font-weight: 600; color: var(--muted); font-size: 14px; }
+.mode.active { background: var(--accent); color: #fff; }
+.icon-btn {
+  border: 0; background: var(--card); color: var(--text); width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; box-shadow: var(--shadow);
+}
+.icon-btn:hover { color: var(--accent); }
+
+main { max-width: 860px; margin: 0 auto; padding: 10px 18px 40px; }
+
+/* ------------------------------------------------ pole wejściowe */
+.input-card {
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 18px 18px 12px; position: sticky; top: 66px; z-index: 10;
+}
+.input-row { display: flex; align-items: center; gap: 12px; }
+math-field {
+  flex: 1; min-width: 0; font-size: 30px; min-height: 64px; padding: 8px 14px; border-radius: 16px;
+  border: 2px solid var(--line); background: transparent; outline: none;
+  --selection-background-color: var(--accent-soft);
+  --contains-highlight-background-color: transparent;
+  --primary: var(--accent);
+  --placeholder-color: #c2c4d2;
+  --smart-fence-color: var(--muted);
+}
+math-field:focus-within { border-color: var(--accent); }
+math-field::part(virtual-keyboard-toggle), math-field::part(menu-toggle) { display: none; }
+#textInput {
+  flex: 1; font-size: 22px; min-height: 64px; padding: 8px 16px; border-radius: 16px; border: 2px solid var(--line);
+  background: transparent; color: var(--text); outline: none; font-family: var(--font);
+}
+#textInput:focus { border-color: var(--accent); }
+.clear-btn {
+  border: 0; background: var(--key-2); color: var(--muted); width: 34px; height: 34px; border-radius: 50%;
+  font-size: 15px; flex: none;
+}
+.solve-btn {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; border: 0; color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 18px rgba(239, 62, 92, .4); display: grid; place-items: center;
+  transition: transform .12s;
+}
+.solve-btn:hover { transform: scale(1.05); }
+.solve-btn:active { transform: scale(.95); }
+.hint { color: var(--muted); font-size: 13px; margin-top: 10px; padding-left: 4px; }
+kbd { background: var(--key-2); border-radius: 6px; padding: 1px 6px; font-family: Consolas, monospace; font-size: 12px; color: var(--text); }
+
+/* ------------------------------------------------ powitanie */
+.welcome { margin-top: 26px; }
+.welcome h2 { font-size: 16px; color: var(--muted); font-weight: 600; margin: 0 0 12px 4px; }
+.examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.example {
+  background: var(--card); border: 0; border-radius: 18px; padding: 14px; box-shadow: var(--shadow);
+  text-align: left; color: var(--text); transition: transform .12s, box-shadow .12s; min-height: 82px;
+}
+.example:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(28,29,43,.1); }
+.example small { display: block; color: var(--accent); font-weight: 700; font-size: 12px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .4px; }
+.example .katex { font-size: 1.08em; }
+
+/* ------------------------------------------------ wyniki */
+#results { margin-top: 20px; display: flex; flex-direction: column; gap: 16px; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px; overflow: hidden; }
+.card h3 { margin: 0 0 12px; font-size: 15px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+.answer-card { border-top: 5px solid var(--accent); }
+.answer-card .title { font-size: 14px; color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
+.interp { color: var(--muted); font-size: 14px; margin: 6px 0 2px; overflow-x: auto; overflow-y: hidden; }
+.answer { font-size: 26px; margin: 14px 0 4px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.answer .katex-display { margin: 0; }
+.approx { color: var(--muted); font-size: 16px; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 22px; overflow-x: auto; overflow-y: hidden; }
+.note { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip {
+  border: 1.5px solid var(--line); background: transparent; color: var(--text); border-radius: 999px;
+  padding: 7px 14px; font-weight: 600; font-size: 14px; transition: all .12s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.error-card { border-left: 5px solid var(--accent); }
+.error-card .msg { font-size: 17px; font-weight: 600; }
+.error-card .tip { color: var(--muted); margin-top: 6px; font-size: 14px; }
+
+/* ------------------------------------------------ kroki */
+.steps-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.steps-head h3 { margin: 0; }
+.method-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.link-btn { border: 0; background: none; color: var(--accent); font-weight: 700; font-size: 14px; padding: 6px 4px; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: st; }
+.step { position: relative; padding: 4px 0 18px 48px; counter-increment: st; }
+.step::before {
+  content: counter(st); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 14px; display: grid; place-items: center;
+}
+.step:not(:last-child)::after {
+  content: ""; position: absolute; left: 14px; top: 36px; bottom: 2px; width: 2px; background: var(--line); border-radius: 2px;
+}
+.step-text { font-weight: 600; color: var(--text); font-size: 15.5px; line-height: 1.45; }
+.step-math { font-size: 19px; margin-top: 8px; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.step-math .katex-display { margin: 0; text-align: left; }
+.step-math .katex-display > .katex { text-align: left; }
+.why-btn {
+  margin-top: 8px; border: 0; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px;
+  padding: 5px 12px; border-radius: 999px;
+}
+.substeps { margin: 10px 0 0; padding: 12px 14px; background: var(--bg); border-radius: 16px; list-style: none; counter-reset: sub; }
+.substeps .step { padding-left: 36px; padding-bottom: 12px; counter-increment: sub; }
+.substeps .step::before { content: counter(sub, lower-alpha); width: 24px; height: 24px; font-size: 12px; background: var(--card); }
+.substeps .step:not(:last-child)::after { left: 11px; top: 30px; }
+.substeps .step-text { font-weight: 500; font-size: 14.5px; }
+.substeps .step-math { font-size: 17px; }
+.final-step { margin-top: 4px; padding: 14px 18px; border-radius: 16px; background: var(--accent-soft); font-size: 20px; overflow-x: auto; overflow-y: hidden; }
+
+/* ------------------------------------------------ wykres */
+.plot-wrap { position: relative; width: 100%; height: 380px; border-radius: 16px; overflow: hidden; background: var(--bg); touch-action: none; }
+.plot-wrap canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.plot-wrap canvas:active { cursor: grabbing; }
+.plot-tools { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.plot-tools button { width: 34px; height: 34px; border-radius: 10px; border: 0; background: var(--card); color: var(--text); box-shadow: var(--shadow); font-size: 18px; font-weight: 700; }
+.plot-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+.plot-legend > .lg::before { content: ""; display: inline-block; width: 18px; height: 4px; border-radius: 3px; background: var(--c); margin-right: 7px; vertical-align: middle; }
+.plot-tip { position: absolute; pointer-events: none; background: var(--card); color: var(--text); padding: 4px 9px; border-radius: 8px; font-size: 12.5px; box-shadow: var(--shadow); white-space: nowrap; }
+
+/* ------------------------------------------------ pody */
+.pods { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.pod { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px; overflow-x: auto; overflow-y: hidden; }
+.pod h4 { margin: 0 0 8px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+.pod .v { font-size: 17px; }
+.pod .v .katex-display { margin: 0; text-align: left; }
+.pod button.go { margin-top: 8px; }
+.pods-title { font-size: 15px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin: 6px 4px 0; }
+.wa-pod img { max-width: 100%; height: auto; }
+.wa-pod .v { white-space: pre-wrap; font-family: Consolas, monospace; font-size: 14px; }
+
+/* ------------------------------------------------ szkielet ładowania */
+.skeleton { height: 150px; border-radius: var(--radius); background: linear-gradient(90deg, var(--card) 25%, var(--key-2) 50%, var(--card) 75%); background-size: 200% 100%; animation: sh 1.2s infinite; }
+.skeleton.small { height: 90px; }
+@keyframes sh { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+
+/* ------------------------------------------------ historia */
+.history {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); z-index: 50; background: var(--card);
+  box-shadow: -10px 0 40px rgba(0,0,0,.15); padding: 18px; overflow-y: auto;
+}
+.history-head { display: flex; justify-content: space-between; align-items: center; }
+.history-head h3 { margin: 0; }
+.h-item { display: block; width: 100%; text-align: left; border: 0; background: var(--bg); border-radius: 14px; padding: 12px; margin-top: 10px; color: var(--text); overflow-x: auto; }
+.h-item:hover { outline: 2px solid var(--accent); }
+
+/* ------------------------------------------------ klawiatura */
+.kbd {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--key-2);
+  border-top-left-radius: 26px; border-top-right-radius: 26px; box-shadow: 0 -8px 30px rgba(28,29,43,.12);
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); transition: transform .25s ease;
+}
+.kbd.collapsed { transform: translateY(calc(100% - 50px)); }
+.kbd.collapsed .kbd-grid { visibility: hidden; }
+.kbd-tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; padding-right: 50px; padding-left: 50px; }
+.kbd-tab { white-space: nowrap; border: 0; background: transparent; color: var(--muted); font-weight: 700; padding: 7px 16px; border-radius: 999px; font-size: 15px; }
+.kbd-tab.active { background: var(--card); color: var(--accent); box-shadow: var(--shadow); }
+.kbd-grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; }
+.key {
+  height: 50px; border: 0; border-radius: 13px; background: var(--key); color: var(--key-text);
+  font-size: 19px; display: grid; place-items: center; box-shadow: 0 1px 0 rgba(0,0,0,.08);
+  user-select: none; transition: transform .06s, background .1s; padding: 0 4px; overflow: hidden;
+}
+.key:active { transform: scale(.94); }
+.key.op { background: color-mix(in srgb, var(--key) 70%, var(--key-2)); color: var(--accent); font-weight: 700; }
+.key.fn { font-size: 16px; }
+.key.accent { background: var(--accent); color: #fff; }
+.key.wide { grid-column: span 2; }
+.key .katex { font-size: 1em; }
+.kbd-toggle { position: absolute; right: 14px; top: 8px; width: 40px; height: 36px; border: 0; border-radius: 12px; background: var(--card); color: var(--muted); box-shadow: var(--shadow); display: grid; place-items: center; }
+
+@media (max-width: 640px) {
+  .kbd-grid { grid-template-columns: repeat(6, 1fr); }
+  .key { height: 44px; font-size: 17px; }
+  math-field { font-size: 24px; }
+  .solve-btn { width: 54px; height: 54px; }
+  .input-card { padding: 12px; top: 60px; }
+  .input-row { gap: 8px; }
+  .kbd-tab { padding: 7px 10px; font-size: 14px; }
+  .kbd-tabs { padding-left: 0; justify-content: flex-start; }
+  main { padding: 8px 10px 40px; }
+  .hint { display: none; }
+  .mode-switch .mode { padding: 6px 9px; font-size: 12.5px; }
+  .brand span { display: none; }
+  .answer { font-size: 21px; }
+}
+
+/* ------------------------------------------------ okno „na telefonie” */
+.modal { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, .55); display: grid; place-items: center; padding: 16px; }
+.modal-card { position: relative; background: var(--card); color: var(--text); border-radius: 22px; box-shadow: var(--shadow);
+  padding: 22px 24px; max-width: 380px; width: 100%; text-align: center; }
+.modal-card h3 { margin: 0 0 12px; }
+.modal-close { position: absolute; right: 12px; top: 12px; box-shadow: none; }
+.qr { background: #fff; border-radius: 14px; padding: 12px; display: inline-block; margin: 6px 0 10px; }
+.qr svg, .qr img { display: block; width: 220px; height: 220px; }
+.phone-url { font-family: ui-monospace, Consolas, monospace; font-size: 17px; font-weight: 700; color: var(--accent);
+  word-break: break-all; margin: 4px 0; }
+.phone-note { color: var(--muted); font-size: 13.5px; line-height: 1.45; margin: 8px 0 0; text-align: left; }
+.phone-note code { background: var(--bg); padding: 1px 5px; border-radius: 6px; }
+
+/* ------------------------------------------------ wczytywanie silnika (wersja bez serwera) */
+.engine-status { position: fixed; left: 50%; transform: translateX(-50%); top: calc(62px + env(safe-area-inset-top));
+  z-index: 90; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; padding: 7px 14px;
+  border-radius: 999px; box-shadow: var(--shadow); white-space: nowrap; }
